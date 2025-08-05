@@ -1,0 +1,40 @@
+#usda 1.0
+(
+    defaultPrim = "Robot"
+    endTimeCode = 192
+    startTimeCode = 1
+)
+
+def Xform "Robot" (
+    prepend references = @C:/Users/test/Documents/Assignment1/usda/robot.usda@</Robot>
+)
+{
+    over "Base"
+    {
+        float3 xformOp:rotateXYZ:BaseSpin.timeSamples = {
+            1: (0, 0, 0),
+            192: (0, 0, 360),
+        }
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ", "xformOp:translate", "xformOp:rotateXYZ:BaseSpin"]
+    }
+
+    over "UpperArm"
+    {
+        float3 xformOp:rotateXYZ:UpperTwist.timeSamples = {
+            1: (0, 0, 0),
+            96: (0, 0, 5),
+        }
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ:UpperTwist", "xformOp:rotateXYZ", "xformOp:scale", "xformOp:translate"]
+    }
+
+    over "Gripper"
+    {
+        float3 xformOp:scale:GripScale.timeSamples = {
+            1: (1, 1, 1),
+            96: (2, 2, 2),
+            192: (1, 1, 1),
+        }
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale:GripScale"]
+    }
+}
+

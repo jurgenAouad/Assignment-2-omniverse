@@ -1,0 +1,40 @@
+#usda 1.0
+(
+    endTimeCode = 192
+    startTimeCode = 1
+)
+
+def Xform "Robot" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI"]
+    prepend references = @C:/Users/test/Documents/Assignment1/usda/animated_robot.usda@</Robot>
+)
+{
+    rel material:binding = </PhysicsMaterial>
+    double3 xformOp:translate = (0, 5, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+}
+
+def Xform "Ground"
+{
+    float3 xformOp:scale = (50, 1, 50)
+    uniform token[] xformOpOrder = ["xformOp:scale"]
+
+    def Mesh "plane" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-0.5, 0, -0.5), (0.5, 0, -0.5), (0.5, 0, 0.5), (-0.5, 0, 0.5)]
+    }
+}
+
+def Material "PhysicsMaterial" (
+    prepend apiSchemas = ["PhysicsMaterialAPI"]
+)
+{
+    float physics:dynamicFriction = 0.7
+    float physics:restitution = 0.9
+    float physics:staticFriction = 1
+}
+
